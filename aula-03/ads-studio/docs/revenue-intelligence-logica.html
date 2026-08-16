@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Revenue Intelligence — Lógica (Etapa ▸ Task ▸ Executor)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0a; --card:#121212; --card2:#141414; --surface3:#1f1f1f;
+    --edge:#242424; --hairline:rgba(201,178,152,.16); --hairline-strong:rgba(201,178,152,.45);
+    --ink:#ededed; --muted:#8c8c8c;
+    --gold:#c9b298; --gold-300:#dccbb6; --gold-600:#aa967f; --gold-800:#615445;
+    /* executor semânticos */
+    --humano:#d4a83e; --agente:#33a3c2; --walker:#6e9862; --hybrid:#b98cc9;
+    --veto:#e34b56;
+    --cold:#615445;
+    --font-serif:"Newsreader",Georgia,serif;
+    --font-sans:"Hanken Grotesk",-apple-system,"Segoe UI",sans-serif;
+    --font-mono:"JetBrains Mono",Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
+  header.top{padding:40px 40px 8px;text-align:center;border-bottom:1px solid var(--hairline)}
+  header.top .kicker{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold-600)}
+  header.top h1{margin:8px 0 0;font-family:var(--font-serif);font-weight:500;font-size:32px}
+  header.top h1 span{color:var(--gold)}
+  header.top p{margin:8px auto 0;color:var(--muted);font-size:13.5px;max-width:860px;line-height:1.6}
+
+  /* split bar */
+  .split{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;margin:22px auto 8px;max-width:1000px}
+  .split .chip{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--edge);border-radius:3px;padding:8px 14px;font-size:12.5px}
+  .split .chip b{font-family:var(--font-mono);font-size:14px}
+  .split .chip .dot{width:11px;height:11px;border-radius:50%}
+  .dot.humano{background:var(--humano)} .dot.agente{background:var(--agente)}
+  .dot.walker{background:var(--walker)} .dot.hybrid{background:var(--hybrid)}
+  .split .det{font-family:var(--font-mono);font-size:12px;color:var(--gold-300);border-left:1px solid var(--hairline);padding-left:14px}
+
+  main{max-width:1180px;margin:20px auto 60px;padding:0 30px}
+
+  .stage{background:var(--card);border:1px solid var(--edge);border-radius:5px;margin-bottom:22px;overflow:hidden}
+  .stage::before{content:"";display:block;height:2px;background:var(--gold);opacity:.55}
+  .stage.cold::before{background:var(--cold)}
+  .stage.cega::before{background:var(--gold);opacity:.9}
+  .shead{display:flex;align-items:center;gap:14px;padding:14px 18px 12px;border-bottom:1px solid var(--edge)}
+  .shead .tag{font-family:var(--font-mono);font-weight:700;font-size:13px;color:#1a1a1a;background:var(--gold);padding:4px 11px;border-radius:2px}
+  .stage.cold .shead .tag{background:var(--gold-800);color:#ededed}
+  .shead h2{margin:0;font-family:var(--font-serif);font-weight:600;font-size:19px;flex:1}
+  .shead h2 em{font-style:italic;color:var(--muted);font-size:13px;font-weight:400}
+  .shead .bdg{font-size:10px;font-weight:800;letter-spacing:.5px;padding:4px 10px;border-radius:2px}
+  .bdg.human{background:var(--humano);color:#1f1707}
+  .bdg.cega{background:var(--surface3);color:var(--gold-300);border:1px solid var(--hairline-strong)}
+
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  thead th{background:var(--card2);font-family:var(--font-mono);font-size:9.5px;font-weight:700;letter-spacing:1px;color:var(--gold-600);text-transform:uppercase;text-align:left;padding:8px 12px;border-bottom:1px solid var(--edge)}
+  tbody td{padding:11px 12px;border-bottom:1px solid var(--edge);vertical-align:top}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:rgba(201,178,152,.03)}
+  .verbo{font-weight:700;color:var(--ink);white-space:nowrap}
+  .verbo small{display:block;font-family:var(--font-mono);font-size:9.5px;color:var(--muted);font-weight:500;margin-top:2px;letter-spacing:.3px}
+  .ipo{color:var(--muted);line-height:1.5;font-size:11.5px;max-width:340px}
+  .ipo b{color:var(--gold-300);font-weight:600}
+  .ipo .arw{color:var(--gold-600);font-family:var(--font-mono);margin:0 3px}
+  .trig{font-family:var(--font-mono);font-size:10.5px;color:var(--agente);line-height:1.4;max-width:150px}
+  .trig::before{content:"⟳ ";color:var(--muted)}
+  .exec{text-align:center;white-space:nowrap}
+  .ex{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.4px;padding:4px 10px;border-radius:2px}
+  .ex.humano{background:rgba(212,168,62,.14);color:var(--humano);border:1px solid rgba(212,168,62,.45)}
+  .ex.agente{background:rgba(51,163,194,.13);color:var(--agente);border:1px solid rgba(51,163,194,.45)}
+  .ex.walker{background:rgba(110,152,98,.14);color:#8fbf82;border:1px solid rgba(110,152,98,.5)}
+  .ex.hybrid{background:rgba(185,140,201,.14);color:var(--hybrid);border:1px solid rgba(185,140,201,.5)}
+  .why{color:var(--muted);font-size:10.5px;line-height:1.45;font-family:var(--font-mono);max-width:190px}
+  .why b{color:var(--gold-300)}
+  .assina{color:var(--humano);font-weight:700}
+
+  .foot{max-width:1120px;margin:0 auto 48px;color:var(--muted);font-size:12.5px;line-height:1.75;padding:24px 30px 0;border-top:1px solid var(--hairline)}
+  .foot b{color:var(--ink);font-weight:600}
+  .foot code{font-family:var(--font-mono);font-size:11px;color:var(--gold-300);background:var(--surface3);padding:1px 5px;border-radius:2px}
+  .foot .skmap{margin-top:14px;padding:12px 16px;background:var(--card);border:1px solid var(--edge);border-radius:4px}
+  .foot .skmap b.h{color:var(--gold);display:block;margin-bottom:6px;font-family:var(--font-mono);font-size:11px;letter-spacing:1px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="kicker">Lendár[IA] · Ads Studio · Sinkra</div>
+  <h1><span>Revenue Intelligence</span> — Lógica</h1>
+  <p>A espinha E1–E9 aberta no nível <b>task</b>: cada etapa quebrada em tasks (verbo + Input▸Proc▸Output), com <b>gatilho de evento</b> e <b>executor cravado</b> pela árvore de decisão Sinkra (Humano · Agente · Walker · Híbrido). É o mapa que a Forja lê. <em>Alinhado ao canônico (Walker = roteador cego).</em></p>
+</header>
+
+<div class="split" id="split"></div>
+
+<main id="main"></main>
+<div class="foot" id="foot"></div>
+
+<script>
+/* Etapa ▸ tasks. exec: humano|agente|walker|hybrid. trig = gatilho de evento. */
+const STAGES=[
+ {tag:'E1', kind:'cold', title:'Business Vision Builder', badge:'human',
+  tasks:[
+   {v:'coletar', id:'VB0', inp:'4 links do contratante', proc:'máquina puxa sementes · máx 7 perguntas', out:'sementes confirmadas', trig:'contratante = prospect', ex:'hybrid', why:'scrape (walker) + confirma por exceção (humano)'},
+   {v:'enriquecer', id:'VB1', inp:'sementes', proc:'squad research + espião · cada sinal fonte+confiança', out:'dossiê AS-IS', trig:'sementes ok', ex:'agente', why:'interpreta mercado · reasoning qualitativo'},
+   {v:'sintetizar', id:'VB2', inp:'dossiê', proc:'reconstrói plano de negócio (7 blocos)', out:'plano 7 blocos', trig:'enrich completo', ex:'agente', why:'síntese qualitativa'},
+   {v:'julgar', id:'VB3', inp:'plano 7 blocos', proc:'experts+squads+DONO · 5 zonas de julgamento', out:'direção GTM', trig:'síntese pronta', ex:'humano', why:'julgamento estratégico · <b>assina</b>'},
+   {v:'selar', id:'VB4', inp:'direção GTM', proc:'gera hash = gatilho', out:'vision.json selada', trig:'conselho aprovou', ex:'walker', why:'hash determinístico'}
+  ]},
+ {tag:'E2', kind:'cold', title:'Pesquisa → Oferta <em>(Aula 1)</em>', badge:'human',
+  tasks:[
+   {v:'construir', id:'PO0–4', inp:'vision selada', proc:'pesquisa + construção da oferta', out:'oferta rascunho', trig:'hash vision (E1)', ex:'agente', why:'reasoning de posicionamento'},
+   {v:'aprovar', id:'PO5', inp:'oferta rascunho', proc:'briefing + DONO · hash trava PO5→PO6', out:'briefing assinado', trig:'oferta construída', ex:'humano', why:'assinatura de responsabilidade · <b>assina</b>'},
+   {v:'selar', id:'PO6', inp:'briefing assinado', proc:'sela offerbook por hash', out:'offerbook selado', trig:'dono assinou', ex:'walker', why:'selagem determinística'}
+  ]},
+ {tag:'E3', kind:'data', title:'Coleta <em>(espião)</em>',
+  tasks:[
+   {v:'buscar', id:'SP0', inp:'oferta/nicho', proc:'Ad Library · anúncios PAGO', out:'amostra paga', trig:'offerbook selado | ciclo N | criativo←E9', ex:'walker', why:'consulta API · função pura'},
+   {v:'buscar', id:'SP1', inp:'oferta/nicho', proc:'viral ORGÂNICO · busca separada, procedência preservada', out:'amostra orgânica', trig:'idem SP0', ex:'walker', why:'consulta API · função pura'},
+   {v:'etiquetar', id:'SP2', inp:'amostras', proc:'banco de insight · fonte + métrica', out:'insights classificados', trig:'buscas retornaram', ex:'agente', why:'interpreta padrão criativo'}
+  ]},
+ {tag:'E4', kind:'phase', title:'Governança', badge:'human',
+  tasks:[
+   {v:'prestar-contas', id:'GV0', inp:'E9 (econômico+processo)', proc:'máquina monta scorecard → conselho julga causa-raiz', out:'scorecard + diagnóstico', trig:'E9 fechou ciclo', ex:'hybrid', why:'scorecard (walker) + causa-raiz (humano)'},
+   {v:'vetar', id:'GV1', inp:'diagnóstico', proc:'veredito do ciclo', out:'veredito assinado', trig:'scorecard pronto', ex:'humano', why:'decisão de ciclo · <b>assina</b>'},
+   {v:'apostar', id:'GV2', inp:'veredito', proc:'máquina propõe → CONSELHO GTM + DONO define aposta+envelope+direção', out:'envelope selado', trig:'veredito assinado', ex:'humano', why:'aloca verba · <b>assina</b>'},
+   {v:'dispor', id:'GV3', inp:'envelope', proc:'disposição do mapa: reuse | adapt | refazer', out:'disposição', trig:'aposta definida', ex:'humano', why:'decisão estratégica de reuso'}
+  ]},
+ {tag:'E5', kind:'phase', title:'Playbook <em>compositor robusto · CONSULTA Hub-registry de rotas · roda em adapt/refazer</em>',
+  tasks:[
+   {v:'classificar', id:'MP0', inp:'oferta + insights', proc:'classifica + arquétipos', out:'arquétipos', trig:'disposição = adapt|refazer (reuse pula)', ex:'agente', why:'classificação semântica'},
+   {v:'modelar', id:'MP1', inp:'arquétipos', proc:'multi-funil', out:'funis', trig:'classificado', ex:'agente', why:'desenho de jornada'},
+   {v:'especificar', id:'MP2', inp:'funis', proc:'peças / produtor_tipo', out:'spec de peças', trig:'funis prontos', ex:'agente', why:'define o QUÊ produzir'},
+   {v:'rotear', id:'MP3', inp:'spec + oferta', proc:'destino: temperatura × ticket', out:'matriz destino', trig:'peças specadas', ex:'walker', why:'matriz determinística temp×ticket'},
+   {v:'personalizar', id:'MP4', inp:'matriz + avatar', proc:'hiperpersonalização (avatar × jornada) — entrega plano+roteiro, não a peça', out:'plano + roteiro', trig:'destino roteado', ex:'agente', why:'personalização qualitativa'}
+  ]},
+ {tag:'E6', kind:'phase', title:'Game Plan <em>orquestração via Chief de Funil · cascata N0/N1/N2</em>',
+  tasks:[
+   {v:'estrategizar', id:'PL0', inp:'plano+roteiro (ou reuse)', proc:'estratégia', out:'estratégia', trig:'mapa pronto | reuse', ex:'agente', why:'reasoning estratégico'},
+   {v:'roteirizar', id:'PL1', inp:'estratégia', proc:'plano de conteúdos · roteiro por peça', out:'roteiros', trig:'estratégia ok', ex:'agente', why:'geração de conteúdo'},
+   {v:'distribuir', id:'PL2', inp:'roteiros + envelope', proc:'distribuição financeira · Σ≤envelope · via⊂capabilities · flag impulsiona cravada', out:'ordem (via cravada)', trig:'roteiros prontos', ex:'walker', why:'regra: soma, subconjunto, flag · <b>a decisão morre aqui</b>'}
+  ]},
+ {tag:'E7', kind:'factory', title:'Fábrica <em>HUB de skills · FB0 ROTEIA cego — a decisão morreu na E6</em>', badge:'cega',
+  tasks:[
+   {v:'rotear', id:'FB0', inp:'ordem + brief (metrica=gargalo E9)', proc:'Walker: descobre+rankeia skill no Registry (score=aplicabilidade×necessidade×prontidão) · zero hardcode', out:'skill vencedora + params injetados', trig:'ordem PL2 cravada', ex:'walker', why:'CEGA · roteia por Contrato de Skill, não fabrica'},
+   {v:'invocar', id:'FB→criativo', inp:'skill roteada + brief', proc:'skill-peça de atração/criativo (matriz VIA · LEGO)', out:'Asset + image_hash', trig:'FB0 elegeu skill', ex:'walker', why:'CEGA · pack versionado (extension-pack)'},
+   {v:'invocar', id:'FB→página', inp:'skill roteada + brief', proc:'skill página vsl/quiz (host)', out:'página publicável', trig:'FB0 elegeu skill', ex:'walker', why:'CEGA · template versionado'},
+   {v:'invocar', id:'FB→email', inp:'skill roteada + brief', proc:'skill nutrição email (CRM)', out:'sequência', trig:'FB0 elegeu skill', ex:'walker', why:'CEGA · template'},
+   {v:'invocar', id:'FB→whatsapp', inp:'skill roteada + brief', proc:'skill conversa whatsapp (CRM)', out:'fluxo conversa', trig:'FB0 elegeu skill', ex:'walker', why:'CEGA · template'}
+  ]},
+ {tag:'E8', kind:'phase', title:'Deploy / Agendamento',
+  tasks:[
+   {v:'despachar', id:'DY0', inp:'assets ready + config', proc:'dispara só o que a E6 configurou · Contrato Via', out:'campanhas no ar + id_externo', trig:'assets ready', ex:'hybrid', why:'publica (walker) + gate aprovação humana (Va)'}
+  ]},
+ {tag:'E9', kind:'feedback', title:'Feedback <em>só DADO · nunca status</em>',
+  tasks:[
+   {v:'medir', id:'FE-econ', inp:'telemetria mercado', proc:'braço econômico: CAC · LTV · ROI', out:'métricas → E4', trig:'mercado rodou', ex:'walker', why:'cálculo determinístico · selo Real/Estimado'},
+   {v:'aprender', id:'FE-criat', inp:'performance de peça', proc:'braço criativo: aprendizado', out:'insight → E3', trig:'peça teve resultado', ex:'agente', why:'interpreta o que fez a peça vencer'}
+  ]}
+];
+
+/* render */
+const EXNAME={humano:'HUMANO',agente:'AGENTE',walker:'WALKER',hybrid:'HÍBRIDO'};
+const counts={humano:0,agente:0,walker:0,hybrid:0}; let total=0;
+const main=document.getElementById('main');
+STAGES.forEach(st=>{
+  const sec=document.createElement('section'); sec.className='stage '+(st.kind==='cold'?'cold':st.kind==='factory'?'cega':'');
+  let h='<div class="shead"><span class="tag">'+st.tag+'</span><h2>'+st.title+'</h2>';
+  if(st.badge==='human') h+='<span class="bdg human">◈ HUMANO CRAVA</span>';
+  if(st.badge==='cega')  h+='<span class="bdg cega">▣ CEGA</span>';
+  h+='</div>';
+  h+='<table><thead><tr><th>task (verbo)</th><th>input ▸ processamento ▸ output</th><th>gatilho</th><th style="text-align:center">executor</th><th>por quê</th></tr></thead><tbody>';
+  st.tasks.forEach(t=>{
+    counts[t.ex]++; total++;
+    h+='<tr>'+
+      '<td class="verbo">'+t.v+'<small>'+t.id+'</small></td>'+
+      '<td class="ipo"><b>'+t.inp+'</b> <span class="arw">▸</span> '+t.proc+' <span class="arw">▸</span> <b>'+t.out+'</b></td>'+
+      '<td class="trig">'+t.trig+'</td>'+
+      '<td class="exec"><span class="ex '+t.ex+'">'+EXNAME[t.ex]+'</span></td>'+
+      '<td class="why">'+t.why+'</td>'+
+    '</tr>';
+  });
+  h+='</tbody></table>';
+  sec.innerHTML=h; main.appendChild(sec);
+});
+
+/* split bar */
+const det=Math.round(((counts.walker)/total)*100);
+const detAuto=Math.round(((counts.walker+counts.hybrid)/total)*100);
+document.getElementById('split').innerHTML=
+  '<div class="chip"><span class="dot humano"></span> Humano <b>'+counts.humano+'</b></div>'+
+  '<div class="chip"><span class="dot agente"></span> Agente <b>'+counts.agente+'</b></div>'+
+  '<div class="chip"><span class="dot walker"></span> Walker <b>'+counts.walker+'</b></div>'+
+  '<div class="chip"><span class="dot hybrid"></span> Híbrido <b>'+counts.hybrid+'</b></div>'+
+  '<div class="det">'+total+' tasks · determinístico puro '+det+'% · com máquina no loop '+detAuto+'%</div>';
+
+document.getElementById('foot').innerHTML=
+  '<b>Como ler:</b> cada linha é uma <b>task</b> Sinkra — começa com <b>verbo</b>, tem <code>Input ▸ Processamento ▸ Output</code>, dispara por <b>evento</b> (⟳, nunca lembrança) e tem <b>1 executor</b> cravado pela árvore de decisão. '+
+  'Onde há <span class="assina">assina</span>, é <b>handoff com assinatura humana</b> — a máquina prepara, o humano crava. '+
+  '<b>HÍBRIDO</b> = máquina faz o preparo, humano assina o gate (E1 confirma, E4 causa-raiz, E8 aprovação). '+
+  '<b>Split honesto:</b> fábrica de criativo é <b>Agente-pesada</b> por natureza (E1–E2 pensam, E5–E6 planejam). O determinístico se concentra onde tem que estar: <b>E3 coleta · E7 fábrica CEGA · E8 deploy · E9 medição</b>. '+
+  'A regra dos 80% Sinkra não exige 80% Walker no fluxo inteiro — exige que <b>toda decisão repetível vire regra</b>. A decisão criativa morre na E6 (<code>PL2</code>); da E7 pra baixo é execução cega (Walker puro).'+
+  '<div class="skmap"><b class="h">SKILL → STAGE (squad de tráfego, craves 2026-07-15)</b>'+
+  '<b>zelador</b> = guard do Contratante (pré-E7, bloqueante) · '+
+  '<b>briefista</b> = stage <b>Peça</b> (produção, FORA do loop de ajuste) · '+
+  '<b>estruturador</b> = <b>Campanha</b> distribuída (E8 publish pago, 3-gate) · '+
+  '<b>leitor-de-métricas</b> = <b>Campanha medida</b> (E9 econômico, selo Real/Estimado) · '+
+  '<b>diagnosticador</b> = <b>Campanha medida → 1 alavanca</b> (E4 ajuste tático).</div>'+
+  '<hr style="border:0;border-top:1px solid rgba(212,175,55,.25);margin:16px 0">'+
+  '<b>Estado dos buracos:</b> '+
+  '(1) <b>responsável único</b> por estágio — <b>FECHADO</b>: 2 aprovadores humanos nomeados no fim do E1 e herdados (desenho=aprovador do cliente · operação=gestor da conta no Market Studio); '+
+  '(2) <code>E4</code> em 4 tasks — <b>confirmado</b>: é fórum do N0 (prestar-contas ▸ vetar ▸ apostar ▸ dispor), não decisão atômica; '+
+  '(3) offerbook/playbook = contrato/view — <b>confirmado</b>: offerbook=GATE CENTRAL (B2C topo · B2B-serviço miolo, emergente); playbook=3 níveis (Hub-registry · documento E5 · Game Plan E6); '+
+  '(4) <b>Contrato de Skill + Registry</b> — <b>FECHADO</b> em <code>contrato-skill-registry.md</code> (embrião 0.1.0 + 7 campos 0.2.0 · Registry byMetrica/byMercado/byCanal · FB0 roteia cego). '+
+  '<b>Ainda aberto:</b> validar os <b>gatilhos</b> (coluna ⟳) contra eventos reais das plataformas. '+
+  '<em>"Nada volta num fluxo. NUNCA." · "Automação antes de delegação." — Pedro Valério</em>';
+</script>
+</body>
+</html>

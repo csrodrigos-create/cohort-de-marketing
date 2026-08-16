@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.1.0",
+  "schemaVersion": "0.2.0",
   "source": "docs/skill-inputs.md",
   "states": ["available", "recommended", "almost", "blocked", "not_applicable", "done"],
   "fieldSemantics": {
@@ -8,7 +8,14 @@
     "requiredArtifacts": "Arquivos que precisam existir em projetos/{slug}/ para a skill estar realmente liberada.",
     "recommendedArtifacts": "Arquivos que melhoram qualidade ou reduzem perguntas.",
     "anyOf": "Pelo menos um grupo precisa ser satisfeito.",
-    "notApplicableWhen": "Condicoes que transformam a skill em nao aplicavel."
+    "notApplicableWhen": "Condicoes que transformam a skill em nao aplicavel.",
+    "metrica_alvo": "KPI ou gargalo do funil que esta skill ataca. FB0 usa este campo para rotear por necessidade (gargalo detectado pelo E9) em vez de ordem fixa. Vocabulario controlado alinhado ao leitor-de-metricas.",
+    "canal": "Enum[] dos canais de veiculacao onde a peca ou skill opera. FB0 filtra candidatos por canal disponivel no tenant.",
+    "mercado_alvo": "Enum[] dos segmentos de mercado para os quais a skill e aplicavel. Filtro duro: skill nao e recomendada para segmentos ausentes nesta lista.",
+    "gatilho_veiculacao": "Evento ou estado do workspace/funil que dispara a veiculacao ou execucao da skill. Complementa o artifact-gating com logica orientada a evento.",
+    "mecanismo_conversao": "String curta descrevendo como a skill move o lead em direcao a conversao. Usado pelo FB0 para matching necessidade-formato (ex: quiz vs VSL vs email).",
+    "parametros_expostos": "String[] dos slots injetaveis pelo tenant ao renderizar a peca. Define o contrato de renderizacao: o que o hub precisa preencher para chamar a skill sem hardcode.",
+    "herda_de": "ID da skill ou rota-mae da qual esta skill herda comportamento ou estrutura, ou null se nao ha heranca. Permite cascateamento de contratos em futuros niveis de hierarquia."
   },
   "artifactGlobs": {
     "projectBrief": ["project-brief.json"],
@@ -38,6 +45,7 @@
     "trafficTrackingAudit": ["squad-trafego/tracking-audit.json", "PAINEL-DA-SEMANA.yaml"],
     "trafficCreativeBattery": ["squad-trafego/creative-battery.json", "PAINEL-DA-SEMANA.yaml"],
     "trafficCampaignPlan": ["squad-trafego/campaign-plan.json", "PAINEL-DA-SEMANA.yaml"],
+    "creativeFactoryBatch": ["criativos/factory/*/final/manifest.json", "criativos/factory/*/final/legendas.md", "criativos/factory/*/final/**/*.png"],
     "trafficMetricReading": ["squad-trafego/metric-reading.json", "PAINEL-DA-SEMANA.yaml"],
     "trafficDiagnosis": ["squad-trafego/diagnosis.json", "PAINEL-DA-SEMANA.yaml"]
   },
@@ -51,7 +59,14 @@
       "requiredArtifacts": [],
       "recommendedArtifacts": [],
       "availableWhen": "Sempre disponivel; usar quando ambiente ou etapa estiverem incertos.",
-      "panelHint": "Primeiro passo e rota de recuperacao quando algo travar."
+      "panelHint": "Primeiro passo e rota de recuperacao quando algo travar.",
+      "metrica_alvo": "n/a",
+      "canal": ["pagina"],
+      "mercado_alvo": ["b2c", "b2b", "infoproduto", "high-ticket", "afiliado", "servico"],
+      "gatilho_veiculacao": "session.start",
+      "mecanismo_conversao": "n/a",
+      "parametros_expostos": ["project.slug"],
+      "herda_de": null
     },
     "avatar-funil": {
       "type": "research",
@@ -83,7 +98,14 @@
           "matches": { "project.startingPoint": "sem-projeto" }
         }
       ],
-      "panelHint": "Desbloqueia a pesquisa inicial e alimenta offerbook."
+      "panelHint": "Desbloqueia a pesquisa inicial e alimenta offerbook.",
+      "metrica_alvo": "descoberta",
+      "canal": ["pagina"],
+      "mercado_alvo": ["b2c", "b2b", "infoproduto", "high-ticket", "afiliado", "servico"],
+      "gatilho_veiculacao": "project.slug.exists",
+      "mecanismo_conversao": "n/a",
+      "parametros_expostos": ["market.niche", "market.targetAudience", "offer.affiliate.producerProductName"],
+      "herda_de": null
     },
     "espiao-do-concorrente": {
       "type": "research",
@@ -103,7 +125,14 @@
           "fields": ["market.niche"]
         }
       ],
-      "panelHint": "Pode rodar com concorrente explicito ou nicho claro; avatar aumenta a qualidade."
+      "panelHint": "Pode rodar com concorrente explicito ou nicho claro; avatar aumenta a qualidade.",
+      "metrica_alvo": "descoberta",
+      "canal": ["ads", "pagina", "instagram", "meta", "youtube"],
+      "mercado_alvo": ["b2c", "b2b", "infoproduto", "high-ticket", "afiliado", "servico"],
+      "gatilho_veiculacao": "project.slug.exists",
+      "mecanismo_conversao": "n/a",
+      "parametros_expostos": ["market.competitors", "market.niche"],
+      "herda_de": null
     },
     "trend-hunting": {
       "type": "research",
@@ -123,7 +152,14 @@
           "fields": ["market.trendSearchTerms"]
         }
       ],
-      "panelHint": "Caca tendencias a partir do nicho ou de termos de busca."
+      "panelHint": "Caca tendencias a partir do nicho ou de termos de busca.",
+      "metrica_alvo": "descoberta",
+      "canal": ["instagram", "youtube", "meta", "ads"],
+      "mercado_alvo": ["b2c", "infoproduto", "high-ticket", "afiliado"],
+      "gatilho_veiculacao": "project.slug.exists",
+      "mecanismo_conversao": "n/a",
+      "parametros_expostos": ["market.niche", "market.trendSearchTerms"],
+      "herda_de": null
     },
     "swipe-file": {
       "type": "research",
@@ -143,7 +179,14 @@
           "fields": ["channels.swipePatterns"]
         }
       ],
-      "panelHint": "Organiza padroes de criativos; nao deve copiar literal."
+      "panelHint": "Organiza padroes de criativos; nao deve copiar literal.",
+      "metrica_alvo": "descoberta",
+      "canal": ["ads", "instagram", "meta", "youtube", "linkedin"],
+      "mercado_alvo": ["b2c", "b2b", "infoproduto", "high-ticket", "afiliado"],
+      "gatilho_veiculacao": "artifact.competitorDossier.exists OR artifact.trendReport.exists",
+      "mecanismo_conversao": "n/a",
+      "parametros_expostos": ["channels.swipePatterns", "project.offerType"],
+      "herda_de": null
     },
     "offerbook": {
       "type": "strategy",
@@ -173,7 +216,14 @@
           "reason": "Sem projeto definido, voltar para avatar-funil research-first."
         }
       ],
-      "panelHint": "Gate central. Sem offerbook, Aula 2 nao deve prescrever funil."
+      "panelHint": "Gate central. Sem offerbook, Aula 2 nao deve prescrever funil.",
+      "metrica_alvo": "descoberta",
+      "canal": ["pagina"],
+      "mercado_alvo": ["b2c", "b2b", "infoproduto", "high-ticket", "afiliado", "servico"],
+      "gatilho_veiculacao": "project.startingPoint.defined AND offer.name.defined",
+      "mecanismo_conversao": "n/a",
+      "parametros_expostos": ["offer.name", "offer.promise", "offer.uniqueMechanism", "offer.exactPrice"],
+      "herda_de": null
     },
     "design-md": {
       "type": "foundation",
@@ -210,7 +260,14 @@
           "matches": { "brand.designMode": "neutral" }
         }
       ],
-      "panelHint": "Primeira peca visual da Aula 2."
+      "panelHint": "Primeira peca visual da Aula 2.",
+      "metrica_alvo": "n/a",
+      "canal": ["pagina", "email", "ads", "instagram", "meta"],
+      "mercado_alvo": ["b2c", "b2b", "infoproduto", "high-ticket", "afiliado", "servico"],
+      "gatilho_veiculacao": "brand.designMode.defined",
+      "mecanismo_conversao": "n/a",
+      "parametros_expostos": ["brand.designMode", "brand.vibeWords", "brand.colors"],
+      "herda_de": null
     },
     "metodo-funil": {
       "type": "foundation",
@@ -220,7 +277,14 @@
       "recommendedFields": ["offer.proofAssets", "market.awarenessLevel", "offer.exactPrice", "offer.deliverables"],
       "requiredArtifacts": ["offerbook"],
       "recommendedArtifacts": ["avatar", "competitorDossier", "swipeBrief", "design"],
-      "panelHint": "Prescreve a sequencia de execucao; depende de offerbook."
+      "panelHint": "Prescreve a sequencia de execucao; depende de offerbook.",
+      "metrica_alvo": "conversao_pagina",
+      "canal": ["pagina", "ads", "youtube", "instagram", "meta"],
+      "mercado_alvo": ["b2c", "infoproduto", "high-ticket", "afiliado"],
+      "gatilho_veiculacao": "artifact.offerbook.exists",
+      "mecanismo_conversao": "prescrever-sequencia-por-consciencia",
+      "parametros_expostos": ["project.offerType", "market.trafficSource", "project.ticketRange", "market.awarenessLevel"],
+      "herda_de": null
     },
     "copy-funil": {
       "type": "foundation",
@@ -237,7 +301,14 @@
       "recommendedFields": ["offer.name", "market.targetAudience", "offer.uniqueMechanism", "market.dominantPain"],
       "requiredArtifacts": ["offerbook"],
       "recommendedArtifacts": ["funnel", "avatar", "competitorDossier", "swipeBrief"],
-      "panelHint": "Base de mensagem para as pecas do funil."
+      "panelHint": "Base de mensagem para as pecas do funil.",
+      "metrica_alvo": "conversao_pagina",
+      "canal": ["pagina", "ads", "email", "whatsapp", "instagram", "meta", "youtube"],
+      "mercado_alvo": ["b2c", "b2b", "infoproduto", "high-ticket", "afiliado", "servico"],
+      "gatilho_veiculacao": "artifact.offerbook.exists",
+      "mecanismo_conversao": "n/a",
+      "parametros_expostos": ["market.awarenessLevel", "market.dominantPain", "offer.uniqueMechanism", "offer.name"],
+      "herda_de": null
     },
     "quiz-funil": {
       "type": "funnel",
@@ -254,7 +325,14 @@
           "reason": "Quiz e vetado como formato principal em N1/N2."
         }
       ],
-      "panelHint": "Ideal quando o funil esta em nivel 4 e precisa segmentar lead."
+      "panelHint": "Ideal quando o funil esta em nivel 4 e precisa segmentar lead.",
+      "metrica_alvo": "conversao_quiz",
+      "canal": ["pagina", "ads", "instagram", "meta"],
+      "mercado_alvo": ["b2c", "infoproduto", "high-ticket"],
+      "gatilho_veiculacao": "funnel.captureMoment AND market.awarenessLevel >= 3",
+      "mecanismo_conversao": "segmentar-por-quiz",
+      "parametros_expostos": ["funnel.segmentationAxis", "funnel.closingDestination", "funnel.captureMoment", "funnel.quizResultCount"],
+      "herda_de": null
     },
     "webinario-funil": {
       "type": "funnel",
@@ -264,7 +342,14 @@
       "recommendedFields": ["funnel.originStory", "offer.proofAssets", "funnel.presenterModel", "offer.bonuses"],
       "requiredArtifacts": ["offerbook", "copy"],
       "recommendedArtifacts": ["funnel", "design"],
-      "panelHint": "Requer offerbook e copy; bom para N4/N3 quando precisa mudar crenca."
+      "panelHint": "Requer offerbook e copy; bom para N4/N3 quando precisa mudar crenca.",
+      "metrica_alvo": "conversao_webinario",
+      "canal": ["pagina", "youtube", "instagram", "meta", "email"],
+      "mercado_alvo": ["b2c", "infoproduto", "high-ticket"],
+      "gatilho_veiculacao": "funnel.captureMoment AND artifact.copy.exists",
+      "mecanismo_conversao": "mudar-crenca-por-webinario",
+      "parametros_expostos": ["funnel.bigDomino", "funnel.webinarSecrets", "funnel.webinarFormat", "funnel.closingDestination"],
+      "herda_de": null
     },
     "vsl-funil": {
       "type": "funnel",
@@ -285,7 +370,14 @@
           "matches": { "project.startingPoint": "afiliado" }
         }
       ],
-      "panelHint": "VSL pede mecanismos claros e, para oferta propria, upsell definido ou pendente."
+      "panelHint": "VSL pede mecanismos claros e, para oferta propria, upsell definido ou pendente.",
+      "metrica_alvo": "conversao_vsl",
+      "canal": ["youtube", "pagina", "ads"],
+      "mercado_alvo": ["b2c", "infoproduto", "high-ticket"],
+      "gatilho_veiculacao": "funnel.captureMoment",
+      "mecanismo_conversao": "mudar-crenca-por-video",
+      "parametros_expostos": ["dor", "mecanismo", "prova", "oferta", "cta"],
+      "herda_de": null
     },
     "advertorial-funil": {
       "type": "funnel",
@@ -295,7 +387,14 @@
       "recommendedFields": ["market.trafficTemperature", "offer.promise", "offer.affiliate.affiliateLink"],
       "requiredArtifacts": ["offerbook", "copy"],
       "recommendedArtifacts": ["funnel", "design"],
-      "panelHint": "Formato para publico frio/N5 levando para VSL, pagina ou webinar."
+      "panelHint": "Formato para publico frio/N5 levando para VSL, pagina ou webinar.",
+      "metrica_alvo": "ctr",
+      "canal": ["ads", "meta", "instagram", "pagina"],
+      "mercado_alvo": ["b2c", "infoproduto", "afiliado"],
+      "gatilho_veiculacao": "artifact.copy.exists AND market.trafficTemperature.cold",
+      "mecanismo_conversao": "aquecer-lead-frio-por-editorial",
+      "parametros_expostos": ["market.dominantPain", "offer.promise", "funnel.recommendedFormat"],
+      "herda_de": null
     },
     "lancamento-funil": {
       "type": "funnel",
@@ -305,7 +404,14 @@
       "recommendedFields": ["offer.deliverables", "offer.exactPrice", "offer.bonuses", "offer.guarantee", "offer.affiliate.cartOpenAt", "offer.affiliate.cartCloseAt"],
       "requiredArtifacts": ["offerbook", "copy"],
       "recommendedArtifacts": ["funnel", "design"],
-      "panelHint": "Exige lista/audiencia e datas de carrinho."
+      "panelHint": "Exige lista/audiencia e datas de carrinho.",
+      "metrica_alvo": "conversao_checkout",
+      "canal": ["email", "whatsapp", "instagram", "youtube", "pagina"],
+      "mercado_alvo": ["b2c", "infoproduto", "high-ticket"],
+      "gatilho_veiculacao": "funnel.cartTargetDate.defined AND funnel.audienceListSize.defined",
+      "mecanismo_conversao": "converter-audiencia-aquecida-por-lancamento",
+      "parametros_expostos": ["funnel.launchType", "funnel.cartTargetDate", "offer.exactPrice", "offer.bonuses"],
+      "herda_de": null
     },
     "pagina-vendas-funil": {
       "type": "asset",
@@ -315,7 +421,14 @@
       "recommendedFields": ["offer.bonuses", "offer.guarantee", "project.ownerName", "offer.proofAssets", "funnel.closingDestination"],
       "requiredArtifacts": ["copy", "design"],
       "recommendedArtifacts": ["offerbook", "funnel"],
-      "panelHint": "Pagina final exige copy e DESIGN.md."
+      "panelHint": "Pagina final exige copy e DESIGN.md.",
+      "metrica_alvo": "conversao_pagina",
+      "canal": ["pagina", "ads", "meta", "instagram"],
+      "mercado_alvo": ["b2c", "b2b", "infoproduto", "high-ticket", "afiliado", "servico"],
+      "gatilho_veiculacao": "artifact.copy.exists AND artifact.design.exists",
+      "mecanismo_conversao": "converter-lead-por-pagina-de-vendas",
+      "parametros_expostos": ["offer.deliverables", "offer.exactPrice", "offer.bonuses", "offer.guarantee", "offer.proofAssets"],
+      "herda_de": null
     },
     "email-funil": {
       "type": "asset",
@@ -325,7 +438,14 @@
       "recommendedFields": ["channels.primaryCtaUrl", "channels.eventUrl", "channels.thankYouPageUrl", "funnel.closingDestination"],
       "requiredArtifacts": ["offerbook", "design"],
       "recommendedArtifacts": ["copy", "funnel"],
-      "panelHint": "E-mails dependem de oferta, identidade e CTA."
+      "panelHint": "E-mails dependem de oferta, identidade e CTA.",
+      "metrica_alvo": "taxa_captura",
+      "canal": ["email"],
+      "mercado_alvo": ["b2c", "b2b", "infoproduto", "high-ticket", "afiliado", "servico"],
+      "gatilho_veiculacao": "artifact.offerbook.exists AND artifact.design.exists",
+      "mecanismo_conversao": "nutrir-por-email",
+      "parametros_expostos": ["channels.emailTypes", "channels.primaryCtaText", "channels.primaryCtaUrl"],
+      "herda_de": null
     },
     "whatsapp-funil": {
       "type": "asset",
@@ -335,7 +455,14 @@
       "recommendedFields": ["channels.whatsappTool", "market.trafficTemperature", "channels.eventUrl", "channels.primaryCtaUrl"],
       "requiredArtifacts": ["offerbook", "copy"],
       "recommendedArtifacts": ["funnel", "design"],
-      "panelHint": "Sequencia muda conforme eventos detectaveis e modo manual/automacao."
+      "panelHint": "Sequencia muda conforme eventos detectaveis e modo manual/automacao.",
+      "metrica_alvo": "recuperacao_carrinho",
+      "canal": ["whatsapp"],
+      "mercado_alvo": ["b2c", "infoproduto", "high-ticket", "afiliado"],
+      "gatilho_veiculacao": "channels.detectableEvents.defined",
+      "mecanismo_conversao": "recuperar-por-whatsapp",
+      "parametros_expostos": ["channels.automationMode", "channels.detectableEvents", "channels.whatsappTool"],
+      "herda_de": null
     },
     "conteudo-funil": {
       "type": "asset",
@@ -345,7 +472,14 @@
       "recommendedFields": ["project.voice", "channels.voiceMaterials", "channels.referenceCreators", "market.avatarSummary", "offer.name"],
       "requiredArtifacts": [],
       "recommendedArtifacts": ["offerbook", "copy", "design", "swipeBrief", "trendReport"],
-      "panelHint": "Texto pode seguir com briefing; carrossel visual exige DESIGN.md."
+      "panelHint": "Texto pode seguir com briefing; carrossel visual exige DESIGN.md.",
+      "metrica_alvo": "hook_rate",
+      "canal": ["instagram", "youtube", "linkedin", "meta"],
+      "mercado_alvo": ["b2c", "b2b", "infoproduto", "high-ticket", "servico"],
+      "gatilho_veiculacao": "channels.contentPlatforms.defined",
+      "mecanismo_conversao": "nutrir-por-conteudo",
+      "parametros_expostos": ["channels.contentPlatforms", "channels.contentFormats", "project.voice"],
+      "herda_de": null
     },
     "criativos-funil": {
       "type": "asset",
@@ -355,7 +489,14 @@
       "recommendedFields": ["market.competitors", "project.voice", "channels.voiceMaterials", "integrations.apifyStatus"],
       "requiredArtifacts": ["offerbook", "design"],
       "recommendedArtifacts": ["copy", "swipeBrief", "competitorDossier", "trendReport"],
-      "panelHint": "Gera criativos por canal/formato; exige oferta e identidade."
+      "panelHint": "Gera criativos por canal/formato; exige oferta e identidade.",
+      "metrica_alvo": "ctr",
+      "canal": ["ads", "meta", "instagram", "youtube", "linkedin"],
+      "mercado_alvo": ["b2c", "b2b", "infoproduto", "high-ticket", "afiliado"],
+      "gatilho_veiculacao": "artifact.offerbook.exists AND artifact.design.exists",
+      "mecanismo_conversao": "atrair-por-criativo",
+      "parametros_expostos": ["channels.adChannels", "channels.adFormats", "channels.creativeScope"],
+      "herda_de": null
     },
     "mockup-produto-funil": {
       "type": "asset",
@@ -365,7 +506,14 @@
       "recommendedFields": ["offer.deliverables", "offer.bonuses", "brand.brandAssets"],
       "requiredArtifacts": ["offerbook", "design"],
       "recommendedArtifacts": [],
-      "panelHint": "Mockups saem da lista de produtos/bonus e dos tokens de marca."
+      "panelHint": "Mockups saem da lista de produtos/bonus e dos tokens de marca.",
+      "metrica_alvo": "conversao_pagina",
+      "canal": ["pagina", "ads", "instagram"],
+      "mercado_alvo": ["b2c", "infoproduto", "high-ticket"],
+      "gatilho_veiculacao": "artifact.offerbook.exists AND artifact.design.exists",
+      "mecanismo_conversao": "aumentar-percepcao-de-valor-por-visual",
+      "parametros_expostos": ["offer.deliverables", "offer.bonuses", "brand.brandAssets"],
+      "herda_de": null
     },
     "bonus-funil": {
       "type": "asset",
@@ -375,7 +523,14 @@
       "recommendedFields": ["offer.promise", "market.dominantPain"],
       "requiredArtifacts": ["offerbook", "design"],
       "recommendedArtifacts": ["copy"],
-      "panelHint": "Produz apenas bonus escolhidos/aprovados."
+      "panelHint": "Produz apenas bonus escolhidos/aprovados.",
+      "metrica_alvo": "conversao_checkout",
+      "canal": ["pagina", "email", "whatsapp"],
+      "mercado_alvo": ["b2c", "infoproduto", "high-ticket"],
+      "gatilho_veiculacao": "offer.bonuses.defined AND artifact.offerbook.exists",
+      "mecanismo_conversao": "aumentar-valor-percebido-por-bonus",
+      "parametros_expostos": ["offer.bonuses", "offer.promise"],
+      "herda_de": null
     },
     "backend-funil": {
       "type": "asset",
@@ -392,7 +547,14 @@
           "reason": "Afiliado puro nao cria backend proprio."
         }
       ],
-      "panelHint": "Exige produto de backend e downsell; afiliado normalmente nao aplica."
+      "panelHint": "Exige produto de backend e downsell; afiliado normalmente nao aplica.",
+      "metrica_alvo": "ltv",
+      "canal": ["pagina", "email", "whatsapp"],
+      "mercado_alvo": ["b2c", "infoproduto", "high-ticket", "servico"],
+      "gatilho_veiculacao": "offer.backendOffer.defined AND artifact.funnel.exists",
+      "mecanismo_conversao": "maximizar-ltv-por-upsell-backend",
+      "parametros_expostos": ["offer.backendOffer", "offer.downsell", "offer.exactPrice"],
+      "herda_de": null
     },
     "recuperacao-funil": {
       "type": "asset",
@@ -402,7 +564,14 @@
       "recommendedFields": ["offer.downsell", "channels.primaryCtaUrl", "channels.whatsappTool", "market.trafficTemperature"],
       "requiredArtifacts": ["offerbook", "copy"],
       "recommendedArtifacts": ["funnel", "design"],
-      "panelHint": "Recuperacao depende do que o checkout/CRM consegue detectar."
+      "panelHint": "Recuperacao depende do que o checkout/CRM consegue detectar.",
+      "metrica_alvo": "reativacao",
+      "canal": ["email", "whatsapp", "pagina"],
+      "mercado_alvo": ["b2c", "infoproduto", "high-ticket", "afiliado"],
+      "gatilho_veiculacao": "channels.detectableEvents.defined AND artifact.copy.exists",
+      "mecanismo_conversao": "recuperar-lead-por-reativacao",
+      "parametros_expostos": ["channels.detectableEvents", "offer.downsell", "channels.primaryCtaUrl"],
+      "herda_de": null
     },
     "cro-funil": {
       "type": "optimization",
@@ -422,7 +591,14 @@
       ],
       "requiredArtifacts": ["funnel"],
       "recommendedArtifacts": ["copy", "salesPage", "offerbook"],
-      "panelHint": "Nao inventa numeros; pre-lancamento vira plano de instrumentacao."
+      "panelHint": "Nao inventa numeros; pre-lancamento vira plano de instrumentacao.",
+      "metrica_alvo": "conversao_pagina",
+      "canal": ["pagina", "ads", "email"],
+      "mercado_alvo": ["b2c", "b2b", "infoproduto", "high-ticket", "servico"],
+      "gatilho_veiculacao": "metric.gargalo_detectado AND artifact.funnel.exists",
+      "mecanismo_conversao": "otimizar-por-teste-e-metricas",
+      "parametros_expostos": ["data.analyticsVariant", "data.visitors", "data.leads", "data.purchases"],
+      "herda_de": null
     },
     "status-funil": {
       "type": "utility",
@@ -433,7 +609,14 @@
       "requiredArtifacts": [],
       "recommendedArtifacts": [],
       "availableWhen": "Disponivel quando ha projeto para inspecionar.",
-      "panelHint": "Le arquivos e pendencias; nao cria conteudo."
+      "panelHint": "Le arquivos e pendencias; nao cria conteudo.",
+      "metrica_alvo": "n/a",
+      "canal": ["pagina"],
+      "mercado_alvo": ["b2c", "b2b", "infoproduto", "high-ticket", "afiliado", "servico"],
+      "gatilho_veiculacao": "project.slug.exists",
+      "mecanismo_conversao": "n/a",
+      "parametros_expostos": ["project.slug"],
+      "herda_de": null
     },
     "zelador": {
       "type": "traffic",
@@ -443,7 +626,14 @@
       "recommendedFields": ["channels.thankYouPageUrl", "project.regulatedNiche"],
       "requiredArtifacts": [],
       "recommendedArtifacts": ["funnel", "salesPage"],
-      "panelHint": "Confirma conta e tracking item a item antes da campanha."
+      "panelHint": "Confirma conta e tracking item a item antes da campanha.",
+      "metrica_alvo": "cpa",
+      "canal": ["ads", "meta", "instagram", "youtube", "linkedin"],
+      "mercado_alvo": ["b2c", "b2b", "infoproduto", "high-ticket", "afiliado"],
+      "gatilho_veiculacao": "channels.primaryCtaUrl.defined",
+      "mecanismo_conversao": "n/a",
+      "parametros_expostos": ["channels.primaryCtaUrl", "channels.thankYouPageUrl"],
+      "herda_de": null
     },
     "briefista": {
       "type": "traffic",
@@ -453,7 +643,14 @@
       "recommendedFields": ["market.avatarSummary", "offer.proofAssets", "project.voice", "channels.adFormats"],
       "requiredArtifacts": ["copy"],
       "recommendedArtifacts": ["offerbook", "funnel", "trafficTrackingAudit"],
-      "panelHint": "Gera bateria a partir de angulos e aguarda curadoria humana."
+      "panelHint": "Gera bateria a partir de angulos e aguarda curadoria humana.",
+      "metrica_alvo": "hook_rate",
+      "canal": ["ads", "meta", "instagram", "youtube"],
+      "mercado_alvo": ["b2c", "infoproduto", "high-ticket", "afiliado"],
+      "gatilho_veiculacao": "artifact.copy.exists",
+      "mecanismo_conversao": "gerar-angulos-de-criativo",
+      "parametros_expostos": ["market.awarenessLevel", "market.dominantPain", "channels.adFormats"],
+      "herda_de": null
     },
     "estruturador": {
       "type": "traffic",
@@ -463,7 +660,31 @@
       "recommendedFields": ["channels.primaryCtaUrl", "market.trafficTemperature"],
       "requiredArtifacts": ["trafficTrackingAudit", "trafficCreativeBattery"],
       "recommendedArtifacts": ["funnel"],
-      "panelHint": "Monta o default sagrado somente apos tracking e curadoria."
+      "panelHint": "Monta o default sagrado somente apos tracking e curadoria.",
+      "metrica_alvo": "cpm",
+      "canal": ["ads", "meta", "instagram", "youtube"],
+      "mercado_alvo": ["b2c", "infoproduto", "high-ticket", "afiliado"],
+      "gatilho_veiculacao": "artifact.trafficTrackingAudit.exists AND artifact.trafficCreativeBattery.exists",
+      "mecanismo_conversao": "estruturar-campanha-paid",
+      "parametros_expostos": ["offer.exactPrice", "channels.primaryCtaUrl", "market.trafficTemperature"],
+      "herda_de": null
+    },
+    "ads-creative-factory": {
+      "type": "traffic",
+      "command": "/ads-creative-factory",
+      "primaryArtifacts": ["creativeFactoryBatch"],
+      "requiredFields": ["project.slug", "channels.primaryCtaUrl", "channels.adFormats"],
+      "recommendedFields": ["project.voice", "brand.brandAssets"],
+      "requiredArtifacts": ["trafficCreativeBattery", "trafficCampaignPlan"],
+      "recommendedArtifacts": ["design", "copy"],
+      "panelHint": "Gera imagens e legendas somente dos finalistas curados e exige aprovacao humana.",
+      "metrica_alvo": "ctr",
+      "canal": ["ads", "meta", "instagram", "youtube"],
+      "mercado_alvo": ["b2c", "infoproduto", "high-ticket", "afiliado"],
+      "gatilho_veiculacao": "artifact.trafficCreativeBattery.exists AND artifact.trafficCampaignPlan.exists",
+      "mecanismo_conversao": "produzir-criativos-em-batch",
+      "parametros_expostos": ["channels.adFormats", "channels.primaryCtaUrl", "project.voice"],
+      "herda_de": null
     },
     "leitor-de-metricas": {
       "type": "traffic",
@@ -473,7 +694,14 @@
       "recommendedFields": ["data.dataSourceNotes"],
       "requiredArtifacts": ["trafficCampaignPlan"],
       "recommendedArtifacts": [],
-      "panelHint": "Rotula apenas metricas literais confirmadas; ausente fica nao fornecido."
+      "panelHint": "Rotula apenas metricas literais confirmadas; ausente fica nao fornecido.",
+      "metrica_alvo": "cpa",
+      "canal": ["ads", "meta", "instagram", "youtube"],
+      "mercado_alvo": ["b2c", "infoproduto", "high-ticket", "afiliado"],
+      "gatilho_veiculacao": "artifact.trafficCampaignPlan.exists",
+      "mecanismo_conversao": "n/a",
+      "parametros_expostos": ["data.dataSourceNotes"],
+      "herda_de": null
     },
     "diagnosticador": {
       "type": "traffic",
@@ -483,7 +711,14 @@
       "recommendedFields": ["data.dataSourceNotes"],
       "requiredArtifacts": ["trafficMetricReading"],
       "recommendedArtifacts": ["trafficCampaignPlan"],
-      "panelHint": "Recomenda uma alavanca com sucesso e reversao; nunca executa."
+      "panelHint": "Recomenda uma alavanca com sucesso e reversao; nunca executa.",
+      "metrica_alvo": "roi",
+      "canal": ["ads", "meta", "instagram", "youtube"],
+      "mercado_alvo": ["b2c", "infoproduto", "high-ticket", "afiliado"],
+      "gatilho_veiculacao": "artifact.trafficMetricReading.exists",
+      "mecanismo_conversao": "n/a",
+      "parametros_expostos": ["offer.exactPrice", "data.dataSourceNotes"],
+      "herda_de": null
     }
   }
 }

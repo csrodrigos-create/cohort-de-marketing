@@ -44,6 +44,7 @@
       ],
       "outputs": [
         "avatar.md",
+        "relatorio-avatar.md",
         "relatorio-avatar.html",
         "relatorio-avatar.pdf",
         "pesquisa-avatar-*/"
@@ -77,9 +78,10 @@
         "avatar-funil (recomendado)"
       ],
       "outputs": [
-        "espiao/dossie-{concorrente}.md",
-        "espiao/dossie-{concorrente}.html",
-        "espiao/dossie-{concorrente}.pdf"
+        "espiao/index.html",
+        "espiao/dossie-*.md",
+        "espiao/dossie-*.html",
+        "espiao/dossie-*.pdf"
       ],
       "primaryArtifacts": [
         "competitorDossier"
@@ -110,9 +112,14 @@
         "espiao-do-concorrente"
       ],
       "outputs": [
-        "trends-{data}.md",
-        "trends-{data}.html",
-        "variacoes-{data}.md"
+        "trends/index.html",
+        "trends/briefing-media-buyer.md",
+        "trends/trends-*.md",
+        "trends/trends-*.html",
+        "trends/trends-*.pdf",
+        "trends/variacoes-teste-*.md",
+        "trends/variacoes-teste-*.html",
+        "trends/variacoes-teste-*.pdf"
       ],
       "primaryArtifacts": [
         "trendReport"
@@ -144,9 +151,14 @@
         "trend-hunting"
       ],
       "outputs": [
-        "swipe/briefing-swipe-file.md",
-        "swipe/briefing-swipe-file.html",
-        "swipe-file-index.html"
+        "swipe-file-index.md",
+        "swipe-file-index.html",
+        "swipe-file-index.pdf",
+        "briefing-swipe-file.md",
+        "briefing-swipe-file.html",
+        "briefing-swipe-file.pdf",
+        "swipe-file/*/*/*.md",
+        "swipe-file/*/*/*.html"
       ],
       "primaryArtifacts": [
         "swipeBrief"
@@ -283,7 +295,9 @@
         "offerbook"
       ],
       "outputs": [
-        "copy.md"
+        "copy.md",
+        "copy.html",
+        "copy.pdf"
       ],
       "primaryArtifacts": [
         "copy"
@@ -315,8 +329,10 @@
       ],
       "outputs": [
         "vsl.md",
-        "pagina/vsl-roteiro.html",
-        "pagina/vsl.html"
+        "vsl.html",
+        "vsl.pdf",
+        "pagina/vsl.html",
+        "pagina/vsl-roteiro.html"
       ],
       "primaryArtifacts": [
         "vsl"
@@ -349,6 +365,8 @@
       ],
       "outputs": [
         "advertorial.md",
+        "advertorial.html",
+        "advertorial.pdf",
         "pagina/advertorial.html"
       ],
       "primaryArtifacts": [
@@ -381,7 +399,11 @@
       ],
       "outputs": [
         "lancamento.md",
-        "lancamento.html"
+        "lancamento.html",
+        "lancamento.pdf",
+        "pagina/plc-1-roteiro.html",
+        "pagina/plc-2-roteiro.html",
+        "pagina/plc-3-roteiro.html"
       ],
       "primaryArtifacts": [
         "launch"
@@ -413,8 +435,13 @@
       ],
       "outputs": [
         "webinario.md",
+        "webinario.html",
+        "webinario.pdf",
         "pagina/registro.html",
-        "pagina/roteiro-webinario.html"
+        "pagina/obrigado.html",
+        "pagina/webinario-roteiro.html",
+        "pagina/oferta.html",
+        "pagina/agendamento.html"
       ],
       "primaryArtifacts": [
         "webinar"
@@ -446,8 +473,9 @@
       ],
       "outputs": [
         "quiz.md",
-        "pagina/quiz.html",
-        "pagina/resultado-*.html"
+        "quiz.html",
+        "quiz.pdf",
+        "pagina/quiz-app.html"
       ],
       "primaryArtifacts": [
         "quiz"
@@ -480,7 +508,8 @@
       ],
       "outputs": [
         "pagina/index.html",
-        "pagina/pagina-vendas.md"
+        "pagina/pagina-vendas.md",
+        "pagina/index.pdf"
       ],
       "primaryArtifacts": [
         "salesPage"
@@ -512,7 +541,12 @@
       ],
       "outputs": [
         "conteudo/roteiros.md",
-        "conteudo/carrosseis.html"
+        "conteudo/roteiros.html",
+        "conteudo/roteiros.pdf",
+        "carrossel/lote.html",
+        "carrossel/index.html",
+        "carrossel/v*/slides/*.png",
+        "carrossel/v*/*.zip"
       ],
       "primaryArtifacts": [
         "content"
@@ -576,9 +610,11 @@
         "DESIGN.md"
       ],
       "outputs": [
-        "emails/nutricao.html",
-        "emails/venda.html",
-        "emails/recuperacao.html"
+        "emails/index.html",
+        "emails/trilhas.md",
+        "emails/trilhas.html",
+        "emails/trilhas.pdf",
+        "emails/trilha-*-email-*.html"
       ],
       "primaryArtifacts": [
         "emails"
@@ -610,7 +646,10 @@
       ],
       "outputs": [
         "whatsapp.md",
-        "whatsapp/sequencia.md"
+        "whatsapp.html",
+        "whatsapp.pdf",
+        "whatsapp/index.html",
+        "whatsapp/*-*.html"
       ],
       "primaryArtifacts": [
         "whatsapp"
@@ -673,9 +712,10 @@
         "DESIGN.md"
       ],
       "outputs": [
-        "bonus/checklist.md",
-        "bonus/ebook.html",
-        "bonus/workbook.pdf"
+        "bonus/index.html",
+        "bonus/*/*.md",
+        "bonus/*/*.html",
+        "bonus/*/*.pdf"
       ],
       "primaryArtifacts": [
         "bonuses"
@@ -707,7 +747,9 @@
       ],
       "outputs": [
         "recuperacao.md",
-        "recuperacao.html"
+        "recuperacao.html",
+        "recuperacao.pdf",
+        "recuperacao/*.html"
       ],
       "primaryArtifacts": [
         "recovery"
@@ -738,7 +780,9 @@
         "offerbook"
       ],
       "outputs": [
-        "back-end.md",
+        "backend-funil.md",
+        "backend-funil.html",
+        "backend-funil.pdf",
         "pagina/upsell.html",
         "pagina/downsell.html"
       ],
@@ -749,7 +793,7 @@
         "cro-funil"
       ],
       "guard": "Lucro está no back-end.",
-      "artifactSummary": "back-end.md",
+      "artifactSummary": "backend-funil.md",
       "execution": {
         "mode": "local_skill",
         "requiresHumanReview": true
@@ -771,7 +815,8 @@
       ],
       "outputs": [
         "cro.md",
-        "cro.html"
+        "cro.html",
+        "cro.pdf"
       ],
       "primaryArtifacts": [
         "cro"
@@ -974,7 +1019,7 @@
       "id": "ads-creative-factory",
       "title": "Creative Factory",
       "command": "/ads-creative-factory",
-      "description": "Produz lotes reais e permite criar repertório por Extension Packs versionados: arquétipos, mecanismos, UGC, variações, referências e gates declarativos.",
+      "description": "Produz lotes reais de imagens e legendas a partir dos finalistas curados, com contrato v1, packs externos explícitos, arquétipos, formatos e gate visual.",
       "phase": "Trafego",
       "phaseColor": "#c9b298",
       "order": 31,
@@ -997,12 +1042,394 @@
       "feeds": [
         "subida manual"
       ],
-      "guard": "Exige brand_pack explícito; Extension Packs entram por seleção e hash; likeness exige consentimento; somente itens aprovados entram no pacote final.",
+      "guard": "Exige brand_pack explícito; persona_pack é opcional; gera propostas e somente itens aprovados pelo operador entram no pacote final.",
       "artifactSummary": "Lote de imagens e legendas",
       "execution": {
         "mode": "local_skill",
         "requiresHumanReview": true,
         "mirrorTree": true
+      }
+    },
+    {
+      "id": "ri-vb0b",
+      "title": "RI · VB0b — Narrar AS-IS",
+      "command": "/ri-vb0b",
+      "description": "RI E1 · VB0b — Donos narram o AS-IS do processo de aquisição/receita (origem da demanda, etapas de funil, ferramentas, gargalos, métricas). Gate humano — não avança status sozinho.",
+      "phase": "E1 · Visão",
+      "phaseColor": "#c9b298",
+      "order": 32,
+      "kind": "governance",
+      "level": "Revenue Intelligence",
+      "skillPath": ".claude/skills/ri-vb0b/SKILL.md",
+      "prerequisites": [],
+      "outputs": [
+        "as-is-narrado.md"
+      ],
+      "primaryArtifacts": [
+        "asIsNarrado"
+      ],
+      "feeds": [
+        "ri-vb1",
+        "ri-vb2b"
+      ],
+      "guard": "Gate humano: donos confirmam o AS-IS real; enrich-mode não avança status.",
+      "artifactSummary": "AS-IS narrado (contrato E1)",
+      "execution": {
+        "mode": "local_skill",
+        "requiresHumanReview": true
+      }
+    },
+    {
+      "id": "ri-vb1",
+      "title": "RI · VB1 — Enriquecer Contratante",
+      "command": "/ri-vb1",
+      "description": "RI E1 · VB1 — Enriquece o retrato do Contratante com sinais verificáveis (fallback A→B + selos de fonte) e declara a ambição de futuro com horizonte.",
+      "phase": "E1 · Visão",
+      "phaseColor": "#c9b298",
+      "order": 33,
+      "kind": "research",
+      "level": "Revenue Intelligence",
+      "skillPath": ".claude/skills/ri-vb1/SKILL.md",
+      "prerequisites": [
+        "ri-vb0b"
+      ],
+      "outputs": [
+        "enriquecimento-contratante.md"
+      ],
+      "primaryArtifacts": [
+        "ambicaoFuturo"
+      ],
+      "feeds": [
+        "ri-vb2"
+      ],
+      "guard": "Cada sinal tem fonte + score de confiança; ambição declarada com horizonte.",
+      "artifactSummary": "Sinais + ambição de futuro (contrato E1)",
+      "execution": {
+        "mode": "local_skill",
+        "requiresHumanReview": false
+      }
+    },
+    {
+      "id": "ri-vb2",
+      "title": "RI · VB2 — Sintetizar Visão",
+      "command": "/ri-vb2",
+      "description": "RI E1 · VB2 — Consolida os sinais enriquecidos num plano de negócio de 7 blocos coerente e rastreável ao dossiê. Alimenta o offerbook (E2).",
+      "phase": "E1 · Visão",
+      "phaseColor": "#c9b298",
+      "order": 34,
+      "kind": "synthesis",
+      "level": "Revenue Intelligence",
+      "skillPath": ".claude/skills/ri-vb2/SKILL.md",
+      "prerequisites": [
+        "ri-vb1"
+      ],
+      "outputs": [
+        "plano-negocio-7blocos.md"
+      ],
+      "primaryArtifacts": [
+        "planoNegocio"
+      ],
+      "feeds": [
+        "ri-vb2b",
+        "offerbook"
+      ],
+      "guard": "7 blocos preenchidos e rastreáveis ao dossiê.",
+      "artifactSummary": "Plano de negócio 7 blocos (contrato E1)",
+      "execution": {
+        "mode": "local_skill",
+        "requiresHumanReview": false
+      }
+    },
+    {
+      "id": "ri-vb2b",
+      "title": "RI · VB2b — Desenhar To-Be",
+      "command": "/ri-vb2b",
+      "description": "RI E1 · VB2b — Projeta o To-Be RI (processo-alvo de aquisição/receita) rastreável ao AS-IS, com gap map explícito AS-IS→To-Be.",
+      "phase": "E1 · Visão",
+      "phaseColor": "#c9b298",
+      "order": 35,
+      "kind": "governance",
+      "level": "Revenue Intelligence",
+      "skillPath": ".claude/skills/ri-vb2b/SKILL.md",
+      "prerequisites": [
+        "ri-vb0b",
+        "ri-vb2"
+      ],
+      "outputs": [
+        "to-be-ri-gap-map.md"
+      ],
+      "primaryArtifacts": [
+        "toBe",
+        "gapMap"
+      ],
+      "feeds": [
+        "offerbook"
+      ],
+      "guard": "To-Be sem rastro ao AS-IS = invenção → rejeita.",
+      "artifactSummary": "To-Be + gap map (contrato E1)",
+      "execution": {
+        "mode": "local_skill",
+        "requiresHumanReview": true
+      }
+    },
+    {
+      "id": "ri-sim0",
+      "title": "RI · SIM0 — Compositor de Aposta",
+      "command": "/ri-sim0",
+      "description": "RI E4 · SIM0 — Projeta matriz 2×2 de cenários ancorados no baseline E3, premissas seladas, arquétipos do Hub, probabilidade com prova. Guardado por sim0Guard (5 vetos).",
+      "phase": "E4 · Governança",
+      "phaseColor": "#c9b298",
+      "order": 36,
+      "kind": "strategy",
+      "level": "Revenue Intelligence",
+      "skillPath": ".claude/skills/ri-sim0/SKILL.md",
+      "prerequisites": [],
+      "outputs": [
+        "cenarios-2x2.json"
+      ],
+      "primaryArtifacts": [
+        "envelope"
+      ],
+      "feeds": [],
+      "guard": "≥2 cenários · 100% premissas com selo · probabilidade ancorada em E3 · arquétipo do Hub.",
+      "artifactSummary": "Matriz 2×2 de cenários (contrato E4)",
+      "execution": {
+        "mode": "local_skill",
+        "requiresHumanReview": true
+      }
+    },
+    {
+      "id": "ri-mp4",
+      "title": "RI · MP4 — Hiperpersonalizar",
+      "command": "/ri-mp4",
+      "description": "RI E5 · MP4 — Hiperpersonaliza a peça por lead/segmento (avatar×jornada), ajustando ângulo, voz, provas e jornada. Entrega plano + roteiro.",
+      "phase": "E5 · Mapa",
+      "phaseColor": "#c9b298",
+      "order": 37,
+      "kind": "strategy",
+      "level": "Revenue Intelligence",
+      "skillPath": ".claude/skills/ri-mp4/SKILL.md",
+      "prerequisites": [],
+      "outputs": [
+        "peca-hiperpersonalizada.md"
+      ],
+      "primaryArtifacts": [
+        "planoRoteiro"
+      ],
+      "feeds": [],
+      "guard": "Aderência avatar×jornada.",
+      "artifactSummary": "Plano + roteiro personalizado (contrato E5)",
+      "execution": {
+        "mode": "local_skill",
+        "requiresHumanReview": false
+      }
+    },
+    {
+      "id": "ri-sp2",
+      "title": "RI · SP2 — Bancar 1 Insight",
+      "command": "/ri-sp2",
+      "description": "RI E3 · SP2 — Bancar 1 Insight. Espião estreitado a um sinal único selado (fonte, métrica, ciclo), qualificando a linha de ri_insights. Adaptado de /espiao-do-concorrente.",
+      "phase": "E3 · Coleta",
+      "phaseColor": "#c9b298",
+      "order": 38,
+      "kind": "research",
+      "level": "Revenue Intelligence",
+      "skillPath": ".claude/skills/ri-sp2/SKILL.md",
+      "prerequisites": [],
+      "outputs": [
+        "insight-bancado.md"
+      ],
+      "primaryArtifacts": [
+        "insight"
+      ],
+      "feeds": [],
+      "guard": "Sinal único selado (fonte+métrica+ciclo); amostra ≥ N mínimo.",
+      "artifactSummary": "Insight bancado (contrato E3)",
+      "execution": {
+        "mode": "local_skill",
+        "requiresHumanReview": false
+      }
+    },
+    {
+      "id": "ri-mp1",
+      "title": "RI · MP1 — Multi-funil",
+      "command": "/ri-mp1",
+      "description": "RI E5 · MP1 — Compor N funis (multi-topologia). metodo-funil desenha 1 funil; MP1 compõe a topologia multi-funil ancorada nos insights. Enricher de ri_funis.topologia. Adaptado de /metodo-funil.",
+      "phase": "E5 · Mapa",
+      "phaseColor": "#c9b298",
+      "order": 39,
+      "kind": "strategy",
+      "level": "Revenue Intelligence",
+      "skillPath": ".claude/skills/ri-mp1/SKILL.md",
+      "prerequisites": [],
+      "outputs": [
+        "multi-funil-topologia.json"
+      ],
+      "primaryArtifacts": [
+        "topologia"
+      ],
+      "feeds": [],
+      "guard": "Cada funil casa com estágio de consciência + ≥1 insight qualificado.",
+      "artifactSummary": "Topologia multi-funil (contrato E5)",
+      "execution": {
+        "mode": "local_skill",
+        "requiresHumanReview": false
+      }
+    },
+    {
+      "id": "ri-cc2",
+      "title": "RI · CC2 — Referenciar concorrente",
+      "command": "/ri-cc2",
+      "description": "RI E3 · CC2 — Referenciar/arquivar concorrente. swipe-file organiza winners próprios; CC2 arquiva referência de concorrente trilhada a um Insight. Advance ri_concorrentes →referenciado. Adaptado de /swipe-file.",
+      "phase": "E3 · Coleta",
+      "phaseColor": "#c9b298",
+      "order": 40,
+      "kind": "research",
+      "level": "Revenue Intelligence",
+      "skillPath": ".claude/skills/ri-cc2/SKILL.md",
+      "prerequisites": [],
+      "outputs": [
+        "referencia-concorrente.md"
+      ],
+      "primaryArtifacts": [
+        "insight_id"
+      ],
+      "feeds": [],
+      "guard": "Toda referência amarrada a ≥1 Insight qualificado.",
+      "artifactSummary": "Referência de concorrente (contrato E3)",
+      "execution": {
+        "mode": "local_skill",
+        "requiresHumanReview": false
+      }
+    },
+    {
+      "id": "ri-av2",
+      "title": "RI · AV2 — Validar avatar",
+      "command": "/ri-av2",
+      "description": "RI E5 · AV2 — Validar avatar + injetar voz na Peça. avatar-funil gera avatar; AV2 valida e injeta a voz na peça antes de publicar. Advance ri_avatares →validado. Gate humano. Adaptado de /avatar-funil.",
+      "phase": "E5 · Mapa",
+      "phaseColor": "#c9b298",
+      "order": 41,
+      "kind": "synthesis",
+      "level": "Revenue Intelligence",
+      "skillPath": ".claude/skills/ri-av2/SKILL.md",
+      "prerequisites": [],
+      "outputs": [
+        "avatar-validado.md"
+      ],
+      "primaryArtifacts": [
+        "voz"
+      ],
+      "feeds": [],
+      "guard": "Aderência peça×voz-do-avatar; peça fora da voz não publica.",
+      "artifactSummary": "Parecer de validação de avatar (contrato E5)",
+      "execution": {
+        "mode": "local_skill",
+        "requiresHumanReview": true
+      }
+    },
+    {
+      "id": "ri-fn1",
+      "title": "RI · FN1 — Desenhar caminho + cadência",
+      "command": "/ri-fn1",
+      "description": "RI E5 · FN1 — Desenhar caminho + cadência do funil (touchpoints=f(tier)). Extrai de metodo-funil só o caminho+cadência, régua de tier. Advance ri_funis →desenhado. Adaptado de /metodo-funil.",
+      "phase": "E5 · Mapa",
+      "phaseColor": "#c9b298",
+      "order": 42,
+      "kind": "strategy",
+      "level": "Revenue Intelligence",
+      "skillPath": ".claude/skills/ri-fn1/SKILL.md",
+      "prerequisites": [],
+      "outputs": [
+        "caminho-cadencia.json"
+      ],
+      "primaryArtifacts": [
+        "parametros"
+      ],
+      "feeds": [],
+      "guard": "Touchpoints=f(tier); cadência definida; caminho com churn/retenção.",
+      "artifactSummary": "Caminho+cadência do funil (contrato E5)",
+      "execution": {
+        "mode": "local_skill",
+        "requiresHumanReview": false
+      }
+    },
+    {
+      "id": "ri-fn2",
+      "title": "RI · FN2 — Validar gameplay + ativar",
+      "command": "/ri-fn2",
+      "description": "RI E6 · FN2 — Validar cadência vs metas E4 + ativar funil. cro-funil otimiza; FN2 valida o caminho contra as metas E4 e ativa. Advance ri_funis →ativo. Gate humano. Adaptado de /cro-funil.",
+      "phase": "E6 · Game Plan",
+      "phaseColor": "#c9b298",
+      "order": 43,
+      "kind": "optimization",
+      "level": "Revenue Intelligence",
+      "skillPath": ".claude/skills/ri-fn2/SKILL.md",
+      "prerequisites": [],
+      "outputs": [
+        "funil-ativado.md"
+      ],
+      "primaryArtifacts": [
+        "status"
+      ],
+      "feeds": [],
+      "guard": "Cadência validada contra a meta E4; contagem de touchpoints intocável.",
+      "artifactSummary": "Funil ativado (contrato E6)",
+      "execution": {
+        "mode": "local_skill",
+        "requiresHumanReview": true
+      }
+    },
+    {
+      "id": "ri-pl0",
+      "title": "RI · PL0 — Estratégia adaptativa",
+      "command": "/ri-pl0",
+      "description": "RI E6 · PL0 — Estratégia adaptativa aplicando parâmetros do Hub à peça. cro-funil otimiza; PL0 aplica o contrato do Hub + régua de tier na execução, sem inventar. Enrich cross-entity (ri_funis.parametros.estrategia_exec). Adaptado de /cro-funil.",
+      "phase": "E6 · Game Plan",
+      "phaseColor": "#c9b298",
+      "order": 44,
+      "kind": "optimization",
+      "level": "Revenue Intelligence",
+      "skillPath": ".claude/skills/ri-pl0/SKILL.md",
+      "prerequisites": [],
+      "outputs": [
+        "estrategia-exec.json"
+      ],
+      "primaryArtifacts": [
+        "estrategia_exec"
+      ],
+      "feeds": [],
+      "guard": "Aplica o contrato do Hub; touchpoints intocáveis; execução prevê churn.",
+      "artifactSummary": "Estratégia de execução (contrato E6)",
+      "execution": {
+        "mode": "local_skill",
+        "requiresHumanReview": false
+      }
+    },
+    {
+      "id": "ri-fb-sim",
+      "title": "RI · FB-sim — Colher acerto de cenário",
+      "command": "/ri-fb-sim",
+      "description": "RI E9 · FB-sim — Colher acerto de cenário (calibra SIM0). cro-funil otimiza peça; FB-sim mede realizado×projetado e colhe o delta que recalibra o envelope. Enrich cross-entity (ri_envelope.envelope.deltas). VETO recalibrar sem realizado medido. Adaptado de /cro-funil.",
+      "phase": "E9 · Feedback",
+      "phaseColor": "#c9b298",
+      "order": 45,
+      "kind": "optimization",
+      "level": "Revenue Intelligence",
+      "skillPath": ".claude/skills/ri-fb-sim/SKILL.md",
+      "prerequisites": [],
+      "outputs": [
+        "deltas-cenario.json"
+      ],
+      "primaryArtifacts": [
+        "deltas"
+      ],
+      "feeds": [],
+      "guard": "Delta ancorado no realizado medido; todo cenário projetado recebe veredito.",
+      "artifactSummary": "Colheita de cenário (contrato E9)",
+      "execution": {
+        "mode": "local_skill",
+        "requiresHumanReview": false
       }
     }
   ],
